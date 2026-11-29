@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tumbleworks — Physics Sandbox</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #141c24;
+    font-family: "Segoe UI", system-ui, -apple-system, sans-serif; }
+  #app { position: fixed; inset: 0; display: flex; flex-direction: column; }
+  header { display: flex; align-items: center; gap: 14px; padding: 8px 16px;
+    background: #1c2836; color: #e8f0f2; border-bottom: 2px solid #2e4256; }
+  header h1 { margin: 0; font-size: 22px; letter-spacing: 1px; color: #ffd27a; }
+  header h1 span { color: #7ddc7a; }
+  #goal-line { font-size: 13px; color: #b8c8d4; flex: 1; white-space: nowrap;
+    overflow: hidden; text-overflow: ellipsis; }
+  #controls { display: flex; gap: 6px; }
+  .control { background: #2e4256; color: #e8f0f2; border: 1px solid #4a657c;
+    border-radius: 6px; padding: 6px 10px; font-size: 13px; cursor: pointer; }
+  .control:hover { background: #3d5a75; }
+  #middle { flex: 1; display: flex; min-height: 0; }
+  #toolbar { width: 118px; background: #1c2836; border-right: 2px solid #2e4256;
+    padding: 10px 8px; display: flex; flex-direction: column; gap: 8px;
+    overflow-y: auto; }
+  .tool { display: flex; align-items: center; gap: 8px; background: #27384a;
+    color: #e8f0f2; border: 2px solid transparent; border-radius: 8px;
+    padding: 9px 8px; font-size: 14px; cursor: pointer; text-align: left; }
+  .tool:hover { background: #33465c; }
+  .tool.active { border-color: #ffd27a; background: #3d5a3f; }
+  .tool-key { display: inline-block; min-width: 18px; text-align: center;
+    background: #141c24; border-radius: 4px; padding: 1px 4px;
+    font-size: 12px; color: #ffd27a; }
+  #stage { flex: 1; position: relative; min-width: 0; background: #8ec8e8; }
+  #game { position: absolute; inset: 0; width: 100%; height: 100%;
+    display: block; touch-action: none; cursor: crosshair; }
+  #challenges { position: absolute; top: 10px; right: 10px; display: flex;
+    flex-direction: column; gap: 8px; width: 250px; }
+  .challenge { background: rgba(20,28,36,0.82); color: #e8f0f2;
+    border: 2px solid transparent; border-radius: 10px; padding: 8px 10px;
+    cursor: pointer; text-align: left; }
+  .challenge:hover { border-color: #4a657c; }
+  .challenge.active { border-color: #ffd27a; }
+  .challenge strong { display: block; font-size: 14px; color: #ffd27a; }
+  .challenge span { font-size: 12px; color: #c8d8e2; }
+  footer { display: flex; align-items: center; gap: 12px; padding: 6px 16px;
+    background: #1c2836; color: #b8c8d4; font-size: 13px;
+    border-top: 2px solid #2e4256; }
+  #hint { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #status { position: absolute; width: 1px; height: 1px; overflow: hidden;
+    clip-path: inset(50%); white-space: nowrap; }
+</style>
+</head>
+<body>
+<div id="app">
+  <header>
+    <h1>TUMBLE<span>WORKS</span></h1>
+    <div id="goal-line">An open yard: build anything, break anything.</div>
+    <div id="controls"></div>
+  </header>
+  <div id="middle">
+    <nav id="toolbar" aria-label="Build tools"></nav>
+    <div id="stage">
+      <canvas id="game" aria-label="Tumbleworks physics sandbox: build with balls, boxes, planks, wheels, ropes, springs and bombs"></canvas>
+      <div id="challenges"></div>
+    </div>
+  </div>
+  <footer><span id="hint"></span><span>Mouse to build &amp; drag &nbsp;•&nbsp; Keys 1–9 tools</span></footer>
+</div>
+<p id="status" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
